@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -6,57 +7,294 @@
 <title>Aluminum AI</title>
 <style>
 :root{--bg:#101318;--panel:#171c24;--panel2:#1d2430;--line:rgba(190,205,225,.15);--text:#edf2f8;--muted:#9aa6b6;--accent:#a9e3ff;--ink:#07111a;--danger:#ff9b91;--ok:#83e2ae}
-*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:radial-gradient(ellipse at 50% -20%,#26313d 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.app{height:100%;max-width:980px;margin:auto;display:flex;flex-direction:column;padding:18px 20px 16px;gap:12px}.head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 2px 12px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:11px}.mark{width:39px;height:39px;display:grid;place-items:center;border:1px solid #cbd7e5;border-radius:13px;background:linear-gradient(145deg,#e9f0f7,#8795a5);color:#111720;font-size:23px;font-weight:900;box-shadow:0 5px 18px #0005}.brand strong{display:block;font-size:19px;letter-spacing:-.4px}.brand small{display:block;color:var(--muted);font-size:12px}.head-actions{display:flex;gap:8px;align-items:center}button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:11px;background:var(--panel2);padding:9px 13px;cursor:pointer;transition:border-color .18s,transform .18s}button:hover:not(:disabled){border-color:#a9e3ff88}button:active:not(:disabled){transform:scale(.98)}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--accent);border-color:transparent;color:var(--ink);font-weight:750}.status{font-size:12px;color:var(--muted);min-height:18px}.status.err{color:var(--danger)}#log{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:8px 4px;scroll-behavior:smooth}.welcome{margin:auto;text-align:center;max-width:520px;color:var(--muted);padding:24px}.welcome .spark{font-size:36px;color:#dceeff}.welcome h1{font-size:27px;color:var(--text);margin:8px 0 5px;letter-spacing:-.7px}.welcome p{margin:0;line-height:1.7}.chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px}.chips button{font-size:12px;padding:8px 11px}.msg{max-width:88%;padding:12px 15px;border:1px solid var(--line);border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}.msg.user{align-self:flex-end;background:rgba(169,227,255,.12);border-color:rgba(169,227,255,.25)}.msg.bot{align-self:flex-start;background:var(--panel)}.msg.note{align-self:center;max-width:100%;border:0;background:none;color:var(--muted);font-size:12px;text-align:center}.composer{display:flex;align-items:flex-end;gap:9px;padding:10px;border:1px solid var(--line);border-radius:17px;background:rgba(20,25,33,.92);box-shadow:0 10px 35px #0003}.composer textarea{flex:1;min-width:0;max-height:150px;min-height:46px;resize:none;border:0;outline:0;background:transparent;color:var(--text);font:inherit;padding:10px}.composer textarea::placeholder{color:#8793a3}.composer button{min-height:44px}.foot{text-align:center;color:#778393;font-size:11px;padding:0 5px 3px}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(ellipse at 50% -20%,#26313d 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.app{height:100%;max-width:980px;margin:auto;display:flex;flex-direction:column;padding:18px 20px 16px;gap:12px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 2px 12px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px}
+.mark{width:39px;height:39px;display:grid;place-items:center;border:1px solid #cbd7e5;border-radius:13px;background:linear-gradient(145deg,#e9f0f7,#8795a5);color:#111720;font-size:23px;font-weight:900;box-shadow:0 5px 18px #0005}
+.brand strong{display:block;font-size:19px;letter-spacing:-.4px}
+.brand small{display:block;color:var(--muted);font-size:12px}
+.head-actions{display:flex;gap:8px;align-items:center}
+button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:11px;background:var(--panel2);padding:9px 13px;cursor:pointer;transition:border-color .18s,transform .18s}
+button:hover:not(:disabled){border-color:#a9e3ff88}
+button:active:not(:disabled){transform:scale(.98)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:var(--accent);border-color:transparent;color:var(--ink);font-weight:750}
+.status{font-size:12px;color:var(--muted);min-height:18px}
+.status.err{color:var(--danger)}
+#log{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:8px 4px;scroll-behavior:smooth}
+.welcome{margin:auto;text-align:center;max-width:520px;color:var(--muted);padding:24px}
+.welcome .spark{font-size:36px;color:#dceeff}
+.welcome h1{font-size:27px;color:var(--text);margin:8px 0 5px;letter-spacing:-.7px}
+.welcome p{margin:0;line-height:1.7}
+.chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chips button{font-size:12px;padding:8px 11px}
+.msg{max-width:88%;padding:12px 15px;border:1px solid var(--line);border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
+.msg.user{align-self:flex-end;background:rgba(169,227,255,.12);border-color:rgba(169,227,255,.25)}
+.msg.bot{align-self:flex-start;background:var(--panel)}
+.msg.note{align-self:center;max-width:100%;border:0;background:none;color:var(--muted);font-size:12px;text-align:center}
+.composer{display:flex;align-items:flex-end;gap:9px;padding:10px;border:1px solid var(--line);border-radius:17px;background:rgba(20,25,33,.92);box-shadow:0 10px 35px #0003}
+.composer textarea{flex:1;min-width:0;max-height:150px;min-height:46px;resize:none;border:0;outline:0;background:transparent;color:var(--text);font:inherit;padding:10px}
+.composer textarea::placeholder{color:#8793a3}
+.composer button{min-height:44px}
+.foot{text-align:center;color:#778393;font-size:11px;padding:0 5px 3px}
 @media(max-width:600px){.app{padding:12px 10px 10px;gap:9px}.head{align-items:flex-start}.brand strong{font-size:17px}.head-actions button{padding:8px 10px;font-size:12px}.msg{max-width:96%}.welcome h1{font-size:24px}}
 </style>
 </head>
 <body>
 <div class="app">
-  <header class="head"><div class="brand"><div class="mark">A</div><div><strong>Aluminum AI</strong><small>Your all-subject learning assistant</small></div></div><div class="head-actions"><button id="helperBtn" type="button">▣ Screen helper</button></div></header>
+  <header class="head">
+    <div class="brand">
+      <div class="mark">A</div>
+      <div>
+        <strong>Aluminum AI</strong>
+        <small>Your all-subject learning assistant</small>
+      </div>
+    </div>
+    <div class="head-actions">
+      <button id="helperBtn" type="button">▣ Screen helper</button>
+    </div>
+  </header>
+
   <div class="status" id="status" role="status">Connecting to Aluminum AI…</div>
-  <main id="log" aria-live="polite"><div class="welcome" id="welcome"><div class="spark">✦</div><h1>What can I help you figure out?</h1><p>Ask about math, science, English, history, geography, technology, or anything you're curious about. You can also share your screen and select one question.</p><div class="chips"><button data-prompt="Explain this step by step: ">Explain a topic</button><button data-prompt="Help me solve this math problem step by step: ">Solve a problem</button><button data-prompt="Quiz me on: ">Quiz me</button></div></div></main>
-  <form class="composer" id="form"><textarea id="input" rows="1" placeholder="Message Aluminum AI…" aria-label="Message Aluminum AI"></textarea><button class="primary" id="send" type="submit">Send ↑</button></form>
+
+  <main id="log" aria-live="polite">
+    <div class="welcome" id="welcome">
+      <div class="spark">✦</div>
+      <h1>What can I help you figure out?</h1>
+      <p>Ask about math, science, English, history, geography, technology, or anything you're curious about. You can also share your screen and select one question.</p>
+      <div class="chips">
+        <button data-prompt="Explain this step by step: ">Explain a topic</button>
+        <button data-prompt="Help me solve this math problem step by step: ">Solve a problem</button>
+        <button data-prompt="Quiz me on: ">Quiz me</button>
+      </div>
+    </div>
+  </main>
+
+  <form class="composer" id="form">
+    <textarea id="input" rows="1" placeholder="Message Aluminum AI…" aria-label="Message Aluminum AI"></textarea>
+    <button class="primary" id="send" type="submit">Send ↑</button>
+  </form>
+
   <div class="foot">AI can make mistakes. Check important answers with a trusted source.</div>
 </div>
+
 <script>
-// Set this to your deployed Cloudflare Worker URL after deployment.
 const API_URL = "https://aluminumai.nickmoniri50.workers.dev/chat";
+
 const $ = id => document.getElementById(id);
-const log = $("log"), input = $("input"), statusEl = $("status"), sendBtn = $("send");
+const log = $("log");
+const input = $("input");
+const statusEl = $("status");
+const sendBtn = $("send");
 const channel = new BroadcastChannel("aluminum-ai");
+
 const history = [];
-let busy = false, activeController = null;
-function status(text, error=false){statusEl.textContent=text;statusEl.classList.toggle("err",error)}
-function add(role,text){$("welcome")?.remove();const el=document.createElement("div");el.className="msg "+role;el.textContent=text;log.append(el);log.scrollTop=log.scrollHeight;return el}
-function animateText(el,text){return new Promise(resolve=>{let i=0;const step=()=>{i=Math.min(text.length,i+Math.max(2,Math.ceil((text.length-i)/45)));el.textContent=text.slice(0,i);log.scrollTop=log.scrollHeight;if(i<text.length)requestAnimationFrame(step);else resolve()};requestAnimationFrame(step)})}
-async function askAI(userText, imageData){
-  if(busy)return;
-  busy=true;sendBtn.disabled=true;sendBtn.textContent="Thinking…";
-  const userMsg=add("user",userText || "Please solve the selected question in this screenshot step by step.");
-  const reply=add("bot","");reply.textContent="Thinking…";
-  const messages=[...history.slice(-10),{role:"user",content:userText || "Read the selected question in this screenshot. Solve it step by step, explain the reasoning, and tell me if any part is unclear."}];
-  activeController=new AbortController();
-  try{
-    const res=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages,image:imageData||undefined}),signal:activeController.signal});
-    const data=await res.json().catch(()=>({}));
-    if(!res.ok)throw new Error(data.error||`AI service error (${res.status}).`);
-    const answer=data.answer||"I couldn't produce an answer. Please try again.";
-    reply.textContent="";await animateText(reply,answer);
-    channel.postMessage({t:"screen-answer",text:answer});
-    history.push({role:"user",content:messages[messages.length-1].content},{role:"assistant",content:answer});
-    if(history.length>12)history.splice(0,history.length-12);
-    status("Ready");
-  }catch(err){reply.textContent=err.name==="AbortError"?"Response stopped.":(err.message||"The AI service could not be reached.");reply.classList.add("msg");channel.postMessage({t:"screen-answer",text:reply.textContent});status(err.name==="AbortError"?"Stopped":"Couldn't get an answer",err.name!=="AbortError");}
-  finally{busy=false;activeController=null;sendBtn.disabled=false;sendBtn.textContent="Send ↑";input.focus()}
+let busy = false;
+let activeController = null;
+
+function status(text, error = false) {
+  statusEl.textContent = text;
+  statusEl.classList.toggle("err", error);
 }
-$("form").addEventListener("submit",e=>{e.preventDefault();const text=input.value.trim();if(!text||busy)return;input.value="";input.style.height="auto";askAI(text)});
-input.addEventListener("input",()=>{input.style.height="auto";input.style.height=Math.min(input.scrollHeight,150)+"px"});
-input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("form").requestSubmit()}});
-document.querySelectorAll("[data-prompt]").forEach(b=>b.addEventListener("click",()=>{input.value=b.dataset.prompt;input.focus()}));
-$("helperBtn").addEventListener("click",()=>{const w=window.open("popup.html","aluminum-screen-helper","popup=yes,width=430,height=650");if(!w)status("Your browser blocked the popup. Allow popups for this site and try again.",true);else{w.focus();channel.postMessage({t:"screen-status",text:"Connected to Aluminum AI",ok:true})}});
-channel.onmessage=e=>{const m=e.data||{};if(m.t==="ask"&&m.mode==="image"){askAI("Please answer the question shown in the selected screenshot. Explain it step by step and include the final answer clearly.",m.image)}};
-fetch(API_URL.replace(/\/chat\/?$/,"/")).then(r=>r.ok?status("Connected to Aluminum AI · Cloud hosted"):status("AI backend responded, but needs setup.",true)).catch(()=>status("Could not reach Aluminum AI. Check your connection and try again.",true));
+
+function add(role, text) {
+  $("welcome")?.remove();
+
+  const element = document.createElement("div");
+  element.className = "msg " + role;
+  element.textContent = text;
+
+  log.append(element);
+  log.scrollTop = log.scrollHeight;
+
+  return element;
+}
+
+function animateText(element, text) {
+  return new Promise(resolve => {
+    let i = 0;
+
+    function step() {
+      i = Math.min(
+        text.length,
+        i + Math.max(2, Math.ceil((text.length-i)/35))
+      );
+
+      element.textContent = text.slice(0,i);
+      log.scrollTop = log.scrollHeight;
+
+      if (i < text.length) {
+        requestAnimationFrame(step);
+      } else {
+        resolve();
+      }
+    }
+
+    requestAnimationFrame(step);
+  });
+}
+
+async function askAI(userText, imageData) {
+  if (busy) {
+    status("Aluminum AI is already working. Please wait.", true);
+    return;
+  }
+
+  busy = true;
+  sendBtn.disabled = true;
+  sendBtn.textContent = "Thinking…";
+
+  const question = userText ||
+    "Read the selected question in this screenshot. Solve it step by step and explain the reasoning.";
+
+  add("user", userText || "Please solve the selected screenshot question.");
+
+  const reply = add("bot", "Thinking…");
+
+  const messages = [
+    ...history.slice(-10),
+    {role:"user",content:question}
+  ];
+
+  activeController = new AbortController();
+
+  try {
+    const response = await fetch(API_URL, {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        messages,
+        image:imageData || undefined
+      }),
+      signal:activeController.signal
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      throw new Error(data.error || `AI service error (${response.status}).`);
+    }
+
+    const answer = data.answer ||
+      "I couldn't produce an answer. Please try again.";
+
+    reply.textContent = "";
+    await animateText(reply, answer);
+
+    channel.postMessage({
+      t:"screen-answer",
+      text:answer
+    });
+
+    history.push(
+      {role:"user",content:question},
+      {role:"assistant",content:answer}
+    );
+
+    if (history.length > 12) {
+      history.splice(0,history.length-12);
+    }
+
+    status("Ready");
+
+  } catch (error) {
+    const message = error.name === "AbortError"
+      ? "Response stopped."
+      : error.message || "The AI service could not be reached.";
+
+    reply.textContent = message;
+
+    channel.postMessage({
+      t:"screen-answer",
+      text:message
+    });
+
+    status(
+      error.name === "AbortError" ? "Stopped" : "Couldn't get an answer",
+      error.name !== "AbortError"
+    );
+
+  } finally {
+    busy = false;
+    activeController = null;
+    sendBtn.disabled = false;
+    sendBtn.textContent = "Send ↑";
+    input.focus();
+  }
+}
+
+$("form").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const text = input.value.trim();
+
+  if (!text || busy) return;
+
+  input.value = "";
+  input.style.height = "auto";
+
+  askAI(text);
+});
+
+input.addEventListener("input", () => {
+  input.style.height = "auto";
+  input.style.height = Math.min(input.scrollHeight,150) + "px";
+});
+
+input.addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    $("form").requestSubmit();
+  }
+});
+
+document.querySelectorAll("[data-prompt]").forEach(button => {
+  button.addEventListener("click", () => {
+    input.value = button.dataset.prompt;
+    input.focus();
+  });
+});
+
+// Respond to the screen helper's connection checks.
+channel.onmessage = event => {
+  const message = event.data || {};
+
+  if (message.t === "helper-ping") {
+    channel.postMessage({t:"helper-pong"});
+  }
+
+  if (message.t === "ask" && message.mode === "image") {
+    askAI(
+      "Please answer the question shown in the selected screenshot. Explain it clearly step by step, check your work, and include the final answer.",
+      message.image
+    );
+  }
+};
+
+$("helperBtn").addEventListener("click", () => {
+  const popup = window.open(
+    "popup.html",
+    "aluminum-screen-helper",
+    "popup=yes,width=430,height=700"
+  );
+
+  if (!popup) {
+    status("Your browser blocked the popup. Allow popups for this site and try again.",true);
+  } else {
+    popup.focus();
+  }
+});
+
+fetch(API_URL.replace(/\/chat\/?$/,"/"))
+  .then(response => {
+    if (!response.ok) throw new Error("Backend unavailable");
+    return response.json();
+  })
+  .then(() => status("Connected to Aluminum AI"))
+  .catch(() => status("AI backend isn't connected. Check your Cloudflare Worker.",true));
 </script>
 </body>
 </html>
