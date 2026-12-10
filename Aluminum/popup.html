@@ -4,13 +4,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aluminum Screen Helper</title>
+<title>Aluminum AI Screen Helper</title>
 <style>
-:root{--bg:#101318;--panel:#171c24;--line:rgba(190,205,225,.16);--text:#eaf0f7;--muted:#9ba8b8;--accent:#a9e3ff;--ink:#07111a;--bad:#ff9b91;--ok:#83e2ae}
+:root {
+  --bg:#101318;
+  --panel:#171c24;
+  --line:rgba(190,205,225,.16);
+  --text:#eaf0f7;
+  --muted:#9ba8b8;
+  --accent:#a9e3ff;
+  --ink:#07111a;
+  --bad:#ff9b91;
+  --ok:#83e2ae;
+}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{display:flex;flex-direction:column;gap:10px;padding:12px;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-button{font:inherit;color:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:11px;background:var(--panel);cursor:pointer}
+body{
+  display:flex;flex-direction:column;gap:10px;padding:12px;
+  background:var(--bg);color:var(--text);
+  font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif
+}
+button{
+  font:inherit;color:inherit;padding:9px 11px;
+  border:1px solid var(--line);border-radius:11px;
+  background:var(--panel);cursor:pointer
+}
 button:hover:not(:disabled){border-color:#a9e3ff88}
 button:disabled{opacity:.4;cursor:not-allowed}
 .primary{background:var(--accent);border-color:transparent;color:var(--ink);font-weight:750}
@@ -20,18 +38,36 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .row{display:flex;gap:8px}
 .row button{flex:1}
 .hint{font-size:12px;color:var(--muted);line-height:1.5}
-.stage{flex:0 0 auto;min-height:100px;max-height:42vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:13px;background:#080a0e}
+.stage{
+  flex:0 0 auto;min-height:100px;max-height:42vh;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;border:1px solid var(--line);
+  border-radius:13px;background:#080a0e
+}
 .stage[hidden]{display:none}
 .videoWrap{position:relative;max-width:100%;max-height:100%;line-height:0}
 .stage video{display:block;max-width:100%;max-height:42vh;width:auto;height:auto;object-fit:contain}
 .selectLayer{position:absolute;inset:0;display:none;cursor:crosshair;touch-action:none}
 .selectLayer.active{display:block}
-.selection{position:absolute;border:2px solid var(--accent);background:#a9e3ff20;box-shadow:0 0 0 9999px #0008;pointer-events:none;display:none}
-.cropBox{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.selection{
+  position:absolute;border:2px solid var(--accent);
+  background:#a9e3ff20;box-shadow:0 0 0 9999px #0008;
+  pointer-events:none;display:none
+}
+.cropBox{
+  display:flex;align-items:center;gap:10px;padding:8px;
+  border:1px solid var(--line);border-radius:12px;background:var(--panel)
+}
 .cropBox[hidden]{display:none}
-.cropBox img{width:96px;height:70px;object-fit:contain;background:#05070a;border-radius:7px}
+.cropBox img{
+  width:96px;height:70px;object-fit:contain;background:#05070a;border-radius:7px
+}
 .cropBox span{font-size:12px;color:var(--muted);flex:1}
-#ans{flex:1;min-height:70px;overflow:auto;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);white-space:pre-wrap;overflow-wrap:anywhere}
+#ans{
+  flex:1;min-height:90px;overflow:auto;padding:11px 12px;
+  border:1px solid var(--line);border-radius:12px;
+  background:var(--panel);white-space:pre-wrap;overflow-wrap:anywhere
+}
 #ans.hint{color:var(--muted)}
 #ans.err{color:var(--bad)}
 .foot{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:11px}
@@ -44,16 +80,17 @@ button:disabled{opacity:.4;cursor:not-allowed}
 
 <div class="top">
   <span class="dot" id="dot"></span>
-  <span id="st">Connecting to Aluminum AI…</span>
+  <span id="st">Aluminum AI Screen Helper</span>
 </div>
 
 <div class="row">
-  <button id="share" type="button" disabled>Share screen</button>
+  <button id="share" type="button">Share screen</button>
   <button id="select" type="button" disabled>Select question</button>
 </div>
 
 <div class="hint" id="instructions">
-Keep the Aluminum AI tab open. The screen helper is checking its connection.
+  Share the tab, window, or screen containing your question.
+  Then select the question by dragging a box around it.
 </div>
 
 <div class="stage" id="stage" hidden>
@@ -67,31 +104,35 @@ Keep the Aluminum AI tab open. The screen helper is checking its connection.
 
 <div class="cropBox" id="cropBox" hidden>
   <img id="cropPreview" alt="Selected question preview">
-  <span>Selected area ready. You can select again if needed.</span>
+  <span>Selected question ready to send.</span>
   <button id="clearCrop" type="button">Clear</button>
 </div>
 
 <div class="row">
-  <button id="answer" class="primary" type="button" disabled>Answer selected question</button>
+  <button id="answer" class="primary" type="button" disabled>
+    Answer selected question
+  </button>
   <button id="stop" type="button" hidden>Stop sharing</button>
 </div>
 
 <div id="ans" class="hint" aria-live="polite">
-Your answer will appear here.
+  Your answer will appear here.
 </div>
 
 <div class="foot">
-  <span id="meta"></span>
+  <span id="meta">Powered by Aluminum AI</span>
   <button id="copy" type="button" hidden>Copy</button>
 </div>
 
 <div class="small">
-Only the selected area is sent to Aluminum AI when you press Answer.
+  Only the selected crop is sent to Aluminum AI.
+  You can use other tabs while it processes your question.
 </div>
 
 <script>
+const API_URL = "https://aluminumai.nickmoniri50.workers.dev/chat";
+
 const $ = id => document.getElementById(id);
-const channel = new BroadcastChannel("aluminum-ai");
 
 const ans = $("ans");
 const video = $("vid");
@@ -103,91 +144,27 @@ let cropData = null;
 let selecting = false;
 let drag = null;
 let shown = "";
-let connected = false;
-let pingTimer = null;
-let pingCount = 0;
+let busy = false;
 
-function setStatus(text, ok = false) {
+function setStatus(text, ok=false) {
   $("st").textContent = text;
   $("dot").classList.toggle("on", ok);
 }
 
-function showError(text) {
-  ans.className = "err";
-  ans.textContent = text;
-}
-
-function pingAI() {
-  if (connected) return;
-
-  pingCount++;
-  channel.postMessage({t:"helper-ping"});
-
-  if (pingCount >= 15) {
-    clearInterval(pingTimer);
-    setStatus("AI tab not found", false);
-    $("instructions").textContent =
-      "Keep Aluminum AI open in another tab, then close and reopen this helper.";
-  }
-}
-
 function stopShare() {
-  stream?.getTracks().forEach(track => track.stop());
+  stream?.getTracks().forEach(t => t.stop());
   stream = null;
   video.srcObject = null;
-
   $("stage").hidden = true;
   $("share").textContent = "Share screen";
   $("select").disabled = true;
-  $("answer").disabled = true;
-  $("stop").hidden = true;
-
   layer.classList.remove("active");
   selecting = false;
-  drag = null;
-
-  setStatus(
-    connected ? "Connected to Aluminum AI" : "AI tab disconnected",
-    connected
-  );
+  $("stop").hidden = true;
+  setStatus("Screen sharing stopped");
 }
 
-channel.onmessage = event => {
-  const message = event.data || {};
-
-  if (message.t === "helper-pong") {
-    connected = true;
-    clearInterval(pingTimer);
-
-    setStatus("Connected to Aluminum AI", true);
-    $("share").disabled = false;
-    $("instructions").textContent =
-      "Share the tab, window, or screen containing your question. Then select the question.";
-
-  }
-
-  if (message.t === "screen-status") {
-    setStatus(message.text, !!message.ok);
-  }
-
-  if (message.t === "screen-answer") {
-    shown = message.text || "";
-    ans.className = "";
-    ans.textContent = shown;
-    $("copy").hidden = !shown;
-    $("answer").disabled = !cropData;
-  }
-};
-
-pingTimer = setInterval(pingAI, 700);
-pingAI();
-
 $("share").addEventListener("click", async () => {
-  if (!connected) {
-    showError("Aluminum AI is not connected. Keep its tab open and reopen this helper.");
-    return;
-  }
-
   if (stream) {
     stopShare();
     return;
@@ -196,7 +173,8 @@ $("share").addEventListener("click", async () => {
   try {
     stream = await navigator.mediaDevices.getDisplayMedia({
       video: {frameRate:15},
-      audio: false
+      audio:false,
+      selfBrowserSurface:"exclude"
     });
 
     video.srcObject = stream;
@@ -213,14 +191,12 @@ $("share").addEventListener("click", async () => {
     $("instructions").textContent =
       "Click Select question, then drag around the question in the preview.";
 
-  } catch (error) {
+  } catch(e) {
     stopShare();
-
-    showError(
-      error.name === "NotAllowedError"
-        ? "Screen sharing was cancelled or blocked."
-        : "Couldn't share the screen: " + error.message
-    );
+    ans.className = "err";
+    ans.textContent = e.name === "NotAllowedError"
+      ? "Screen sharing was cancelled or blocked."
+      : "Couldn't share the screen: " + e.message;
   }
 });
 
@@ -233,27 +209,26 @@ $("select").addEventListener("click", () => {
   layer.classList.add("active");
   selection.style.display = "none";
   $("select").textContent = "Drag around the question…";
-
   ans.className = "hint";
   ans.textContent = "Drag a rectangle around one question.";
 });
 
-function point(event) {
-  const rect = video.getBoundingClientRect();
+function point(e) {
+  const r = video.getBoundingClientRect();
 
   return {
-    x: Math.max(0, Math.min(rect.width, event.clientX - rect.left)),
-    y: Math.max(0, Math.min(rect.height, event.clientY - rect.top)),
-    r: rect
+    x: Math.max(0, Math.min(r.width, e.clientX-r.left)),
+    y: Math.max(0, Math.min(r.height, e.clientY-r.top)),
+    r
   };
 }
 
-layer.addEventListener("pointerdown", event => {
+layer.addEventListener("pointerdown", e => {
   if (!selecting) return;
 
-  event.preventDefault();
+  e.preventDefault();
 
-  const p = point(event);
+  const p = point(e);
   drag = {x:p.x, y:p.y};
 
   selection.style.left = p.x + "px";
@@ -262,13 +237,13 @@ layer.addEventListener("pointerdown", event => {
   selection.style.height = "0";
   selection.style.display = "block";
 
-  layer.setPointerCapture(event.pointerId);
+  layer.setPointerCapture(e.pointerId);
 });
 
-layer.addEventListener("pointermove", event => {
+layer.addEventListener("pointermove", e => {
   if (!drag) return;
 
-  const p = point(event);
+  const p = point(e);
 
   selection.style.left = Math.min(drag.x,p.x) + "px";
   selection.style.top = Math.min(drag.y,p.y) + "px";
@@ -276,15 +251,17 @@ layer.addEventListener("pointermove", event => {
   selection.style.height = Math.abs(p.y-drag.y) + "px";
 });
 
-layer.addEventListener("pointerup", event => {
+layer.addEventListener("pointerup", e => {
   if (!drag) return;
 
-  const p = point(event);
+  const p = point(e);
+
   const left = Math.min(drag.x,p.x);
   const top = Math.min(drag.y,p.y);
   const width = Math.abs(p.x-drag.x);
   const height = Math.abs(p.y-drag.y);
-  const rect = video.getBoundingClientRect();
+
+  const r = video.getBoundingClientRect();
 
   drag = null;
   selecting = false;
@@ -293,31 +270,33 @@ layer.addEventListener("pointerup", event => {
 
   if (width < 24 || height < 18) {
     selection.style.display = "none";
-    showError("That selection is too small. Try a larger area.");
+    ans.className = "err";
+    ans.textContent = "Selection too small. Try selecting a larger area.";
     return;
   }
 
   try {
-    const sx = video.videoWidth / rect.width;
-    const sy = video.videoHeight / rect.height;
+    const sx = video.videoWidth / r.width;
+    const sy = video.videoHeight / r.height;
 
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.max(1, Math.round(width*sx));
-    canvas.height = Math.max(1, Math.round(height*sy));
+    const c = document.createElement("canvas");
+    c.width = Math.max(1, Math.round(width*sx));
+    c.height = Math.max(1, Math.round(height*sy));
 
-    canvas.getContext("2d").drawImage(
+    c.getContext("2d").drawImage(
       video,
       Math.round(left*sx),
       Math.round(top*sy),
-      canvas.width,
-      canvas.height,
+      c.width,
+      c.height,
       0,
       0,
-      canvas.width,
-      canvas.height
+      c.width,
+      c.height
     );
 
-    cropData = canvas.toDataURL("image/jpeg", 0.9);
+    cropData = c.toDataURL("image/jpeg", .88);
+
     $("cropPreview").src = cropData;
     $("cropBox").hidden = false;
     $("answer").disabled = false;
@@ -325,8 +304,9 @@ layer.addEventListener("pointerup", event => {
     ans.className = "hint";
     ans.textContent = "Question selected. Press Answer selected question.";
 
-  } catch {
-    showError("Couldn't crop that selection. Please try again.");
+  } catch(err) {
+    ans.className = "err";
+    ans.textContent = "Couldn't crop that selection. Please try again.";
   }
 });
 
@@ -338,41 +318,84 @@ $("clearCrop").addEventListener("click", () => {
   ans.textContent = "Select a question from the shared screen.";
 });
 
-$("answer").addEventListener("click", () => {
-  if (!cropData) return;
+async function sendQuestion() {
+  if (!cropData || busy) return;
 
-  if (!connected) {
-    showError("Aluminum AI disconnected. Reopen the helper and try again.");
-    return;
-  }
-
+  busy = true;
   shown = "";
-  ans.className = "hint";
-  ans.textContent = "Sending the selected question to Aluminum AI…";
-  $("copy").hidden = true;
+
   $("answer").disabled = true;
+  $("copy").hidden = true;
+  $("answer").textContent = "Thinking…";
 
-  channel.postMessage({
-    t:"ask",
-    mode:"image",
-    image:cropData
-  });
+  ans.className = "hint";
+  ans.textContent = "Aluminum AI is reading your screenshot and solving the question…";
+  setStatus("Aluminum AI is working", true);
 
-  setStatus("Question sent to Aluminum AI", true);
-});
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 120000);
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({
+        messages: [{
+          role: "user",
+          content: "Please carefully read the question in this screenshot. Solve it step by step, explain the reasoning clearly, and give the final answer. If it is a school question, teach me how to solve it."
+        }],
+        image: cropData
+      }),
+      signal: controller.signal
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      throw new Error(data.error || "AI service error (" + response.status + ").");
+    }
+
+    shown = data.answer || "Aluminum AI returned an empty response.";
+
+    ans.className = "";
+    ans.textContent = shown;
+    $("copy").hidden = !shown;
+
+    setStatus("Answer received", true);
+
+  } catch(err) {
+    ans.className = "err";
+
+    if (err.name === "AbortError") {
+      ans.textContent = "The AI took too long to respond. Try again.";
+    } else {
+      ans.textContent = "Couldn't get an answer: " + err.message;
+    }
+
+    setStatus("Couldn't get an answer");
+
+  } finally {
+    clearTimeout(timeout);
+    busy = false;
+    $("answer").disabled = !cropData;
+    $("answer").textContent = "Answer selected question";
+  }
+}
+
+$("answer").addEventListener("click", sendQuestion);
 
 $("copy").addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(shown);
-    $("copy").textContent = "Copied";
+    $("copy").textContent = "Copied!";
+    setTimeout(() => $("copy").textContent = "Copy", 1500);
   } catch {
-    showError("Couldn't copy the answer.");
+    ans.textContent += "\n\nCouldn't copy automatically. Select the answer to copy it.";
   }
 });
 
 window.addEventListener("beforeunload", () => {
-  clearInterval(pingTimer);
-  stream?.getTracks().forEach(track => track.stop());
+  stream?.getTracks().forEach(t => t.stop());
 });
 </script>
 </body>
