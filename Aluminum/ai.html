@@ -113,28 +113,10 @@ function add(role, text) {
   return element;
 }
 
+// Background-tab-safe: the complete answer is displayed immediately.
 function animateText(element, text) {
-  return new Promise(resolve => {
-    let i = 0;
-
-    function step() {
-      i = Math.min(
-        text.length,
-        i + Math.max(2, Math.ceil((text.length-i)/35))
-      );
-
-      element.textContent = text.slice(0,i);
-      log.scrollTop = log.scrollHeight;
-
-      if (i < text.length) {
-        requestAnimationFrame(step);
-      } else {
-        resolve();
-      }
-    }
-
-    requestAnimationFrame(step);
-  });
+  element.textContent = text;
+  log.scrollTop = log.scrollHeight;
 }
 
 async function askAI(userText, imageData) {
@@ -181,13 +163,16 @@ async function askAI(userText, imageData) {
     const answer = data.answer ||
       "I couldn't produce an answer. Please try again.";
 
-    reply.textContent = "";
-    await animateText(reply, answer);
+    // Send the answer to the popup immediately.
+    // Do not wait for animations in a background tab.
+    if (imageData) {
+      channel.postMessage({
+        t:"screen-answer",
+        text:answer
+      });
+    }
 
-    channel.postMessage({
-      t:"screen-answer",
-      text:answer
-    });
+    animateText(reply, answer);
 
     history.push(
       {role:"user",content:question},
@@ -205,13 +190,15 @@ async function askAI(userText, imageData) {
       ? "Response stopped."
       : error.message || "The AI service could not be reached.";
 
-  // Send the answer to the screen helper immediately,
-// without waiting for the background tab's animation.
-channel.postMessage({t:"screen-answer",text:answer});
+    reply.textContent = message;
 
-reply.textContent="";
-await animateText(reply,answer);
-    });
+    // Send errors to the screen helper too.
+    if (imageData) {
+      channel.postMessage({
+        t:"screen-answer",
+        text:message
+      });
+    }
 
     status(
       error.name === "AbortError" ? "Stopped" : "Couldn't get an answer",
