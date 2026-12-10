@@ -5,302 +5,58 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aluminum AI</title>
 <style>
-  :root{
-    --bg:#101318; --panel:#171b22; --line:rgba(190,205,225,.14);
-    --text:#e8eef5; --muted:rgba(230,238,248,.58); --accent:#8bdcff; --accent-ink:#07111a;
-    --danger:#ff9a8b;
-  }
-  *{box-sizing:border-box}
-  html,body{height:100%;margin:0;overflow:hidden}
-  body{background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  .app{display:flex;flex-direction:column;height:100%;max-width:900px;margin:0 auto;padding:12px 14px 12px}
-  .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-  select,button,textarea{font:inherit;color:inherit}
-  select{flex:1 1 240px;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
-  button{padding:9px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);cursor:pointer;white-space:nowrap}
-  button:hover:not(:disabled){border-color:rgba(139,220,255,.55)}
-  button:disabled{opacity:.45;cursor:not-allowed}
-  button.primary{background:var(--accent);border-color:transparent;color:var(--accent-ink);font-weight:650}
-  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  .status{margin:8px 2px 0;min-height:1.4em;color:var(--muted);font-size:13px}
-  .status.err{color:var(--danger)}
-  progress{width:100%;height:6px;margin-top:6px;accent-color:var(--accent)}
-  progress[hidden]{display:none}
-  #log{flex:1 1 0;min-height:0;overflow-y:auto;margin:10px 0;padding:4px 2px;display:flex;flex-direction:column;gap:10px}
-  .msg{max-width:88%;padding:10px 13px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--line)}
-  .msg.user{align-self:flex-end;background:rgba(139,220,255,.12);border-color:rgba(139,220,255,.28)}
-  .msg.bot{align-self:flex-start;background:var(--panel)}
-  .msg.bot.typing::after{content:"";display:inline-block;width:7px;height:1.05em;margin-left:2px;vertical-align:text-bottom;border-radius:2px;background:var(--accent);animation:blink 1s steps(2,start) infinite}
-  @keyframes blink{to{visibility:hidden}}
-  @media(prefers-reduced-motion:reduce){.msg.bot.typing::after{animation:none}}
-  .msg.note{align-self:center;max-width:100%;border:0;background:none;color:var(--muted);font-size:13px;text-align:center;padding:2px}
-  .empty{margin:auto;max-width:460px;text-align:center;color:var(--muted)}
-  .empty strong{display:block;color:var(--text);font-size:18px;margin-bottom:6px}
-  form{display:flex;gap:8px;align-items:flex-end;flex:0 0 auto}
-  textarea{flex:1;min-height:44px;max-height:120px;resize:none;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
-  @media(max-width:560px){.msg{max-width:96%}.app{padding:10px}}
+:root{--bg:#101318;--panel:#171c24;--panel2:#1d2430;--line:rgba(190,205,225,.15);--text:#edf2f8;--muted:#9aa6b6;--accent:#a9e3ff;--ink:#07111a;--danger:#ff9b91;--ok:#83e2ae}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:radial-gradient(ellipse at 50% -20%,#26313d 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.app{height:100%;max-width:980px;margin:auto;display:flex;flex-direction:column;padding:18px 20px 16px;gap:12px}.head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 2px 12px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:11px}.mark{width:39px;height:39px;display:grid;place-items:center;border:1px solid #cbd7e5;border-radius:13px;background:linear-gradient(145deg,#e9f0f7,#8795a5);color:#111720;font-size:23px;font-weight:900;box-shadow:0 5px 18px #0005}.brand strong{display:block;font-size:19px;letter-spacing:-.4px}.brand small{display:block;color:var(--muted);font-size:12px}.head-actions{display:flex;gap:8px;align-items:center}button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:11px;background:var(--panel2);padding:9px 13px;cursor:pointer;transition:border-color .18s,transform .18s}button:hover:not(:disabled){border-color:#a9e3ff88}button:active:not(:disabled){transform:scale(.98)}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--accent);border-color:transparent;color:var(--ink);font-weight:750}.status{font-size:12px;color:var(--muted);min-height:18px}.status.err{color:var(--danger)}#log{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:8px 4px;scroll-behavior:smooth}.welcome{margin:auto;text-align:center;max-width:520px;color:var(--muted);padding:24px}.welcome .spark{font-size:36px;color:#dceeff}.welcome h1{font-size:27px;color:var(--text);margin:8px 0 5px;letter-spacing:-.7px}.welcome p{margin:0;line-height:1.7}.chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px}.chips button{font-size:12px;padding:8px 11px}.msg{max-width:88%;padding:12px 15px;border:1px solid var(--line);border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}.msg.user{align-self:flex-end;background:rgba(169,227,255,.12);border-color:rgba(169,227,255,.25)}.msg.bot{align-self:flex-start;background:var(--panel)}.msg.note{align-self:center;max-width:100%;border:0;background:none;color:var(--muted);font-size:12px;text-align:center}.composer{display:flex;align-items:flex-end;gap:9px;padding:10px;border:1px solid var(--line);border-radius:17px;background:rgba(20,25,33,.92);box-shadow:0 10px 35px #0003}.composer textarea{flex:1;min-width:0;max-height:150px;min-height:46px;resize:none;border:0;outline:0;background:transparent;color:var(--text);font:inherit;padding:10px}.composer textarea::placeholder{color:#8793a3}.composer button{min-height:44px}.foot{text-align:center;color:#778393;font-size:11px;padding:0 5px 3px}
+@media(max-width:600px){.app{padding:12px 10px 10px;gap:9px}.head{align-items:flex-start}.brand strong{font-size:17px}.head-actions button{padding:8px 10px;font-size:12px}.msg{max-width:96%}.welcome h1{font-size:24px}}
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="bar">
-    <select id="model" aria-label="Model"></select>
-    <button id="load" class="primary" type="button">Load model</button>
-    <button id="helper" type="button" title="Opens a small always-on-top window that can read your screen and answer questions">Screen helper</button>
-  </div>
-  <div class="status" id="status" role="status">Pick a model and press Load. The first download is the slow part; after that it loads from your browser's cache.</div>
-  <progress id="prog" max="1" value="0" hidden></progress>
-
-  <div id="log" aria-live="polite">
-    <div class="empty" id="empty"><strong>Ask anything</strong>The model runs on your own computer. Nothing you type or share leaves this page.<br><br>Screen helper opens a small popup. Share your screen there, then press Answer question.</div>
-  </div>
-
-  <form id="form">
-    <textarea id="input" rows="1" placeholder="Load a model first" disabled aria-label="Message"></textarea>
-    <button id="send" class="primary" type="submit" disabled>Send</button>
-  </form>
+  <header class="head"><div class="brand"><div class="mark">A</div><div><strong>Aluminum AI</strong><small>Your all-subject learning assistant</small></div></div><div class="head-actions"><button id="helperBtn" type="button">▣ Screen helper</button></div></header>
+  <div class="status" id="status" role="status">Connecting to Aluminum AI…</div>
+  <main id="log" aria-live="polite"><div class="welcome" id="welcome"><div class="spark">✦</div><h1>What can I help you figure out?</h1><p>Ask about math, science, English, history, geography, technology, or anything you're curious about. You can also share your screen and select one question.</p><div class="chips"><button data-prompt="Explain this step by step: ">Explain a topic</button><button data-prompt="Help me solve this math problem step by step: ">Solve a problem</button><button data-prompt="Quiz me on: ">Quiz me</button></div></div></main>
+  <form class="composer" id="form"><textarea id="input" rows="1" placeholder="Message Aluminum AI…" aria-label="Message Aluminum AI"></textarea><button class="primary" id="send" type="submit">Send ↑</button></form>
+  <div class="foot">AI can make mistakes. Check important answers with a trusted source.</div>
 </div>
-
-<script type="module">
-import * as webllm from "https://esm.run/@mlc-ai/web-llm";
-
-const MODELS = [
-  { base: "Qwen2.5-0.5B-Instruct",   label: "Fastest (about 0.4 GB, text only)",       vision: false },
-  { base: "SmolLM2-360M-Instruct",   label: "Fastest, tiny (about 0.4 GB, text only)", vision: false },
-  { base: "Llama-3.2-1B-Instruct",   label: "Balanced (about 1 GB, text only)",        vision: false },
-  { base: "Llama-3.2-3B-Instruct",   label: "Smarter but slower (about 2.5 GB)",       vision: false },
-  { base: "Phi-3.5-vision-instruct", label: "Can see images (slow, largest)",          vision: true  },
-];
-const SYSTEM = "You are a friendly, concise assistant inside a website called Aluminum. Answer clearly and say when you are unsure.";
-const HELPER_SYSTEM = "You answer questions that appear on the user's screen. The text you receive was read from the screen with OCR and may contain mistakes. Find the question and answer it. If it is multiple choice, say which option is correct. Give the answer in one short line first, then a brief explanation.";
-const HELPER_IMAGE = "Look at this screenshot. Find the question on it and answer it. If it is multiple choice, say which option is correct. Give the answer in one short line first, then a brief explanation.";
-const MAX_HISTORY = 6;
-const KEY = "aluminum-ai-model";
-
-const $ = (id) => document.getElementById(id);
-const modelSel = $("model"), loadBtn = $("load"), helperBtn = $("helper"), statusEl = $("status");
-const prog = $("prog"), log = $("log"), input = $("input"), sendBtn = $("send");
-
-let engine = null, current = null, f16 = false, busy = false, helperBusy = false, loading = false, worker = null;
+<script>
+// Set this to your deployed Cloudflare Worker URL after deployment.
+const API_URL = "https://aluminumai.nickmoniri50.workers.dev/chat";
+const $ = id => document.getElementById(id);
+const log = $("log"), input = $("input"), statusEl = $("status"), sendBtn = $("send");
+const channel = new BroadcastChannel("aluminum-ai");
 const history = [];
-const bc = new BroadcastChannel("aluminum-ai");
-
-MODELS.forEach((m, i) => modelSel.add(new Option(m.label, i)));
-try { const saved = localStorage.getItem(KEY); if (saved !== null && MODELS[+saved]) modelSel.value = saved; } catch {}
-modelSel.addEventListener("change", () => { try { localStorage.setItem(KEY, modelSel.value); } catch {} });
-
-function setStatus(text, isErr = false) { statusEl.textContent = text; statusEl.classList.toggle("err", isErr); }
-function add(role, text) {
-  $("empty")?.remove();
-  const el = document.createElement("div");
-  el.className = "msg " + role;
-  el.textContent = text;
-  log.appendChild(el);
-  log.scrollTop = log.scrollHeight;
-  return el;
+let busy = false, activeController = null;
+function status(text, error=false){statusEl.textContent=text;statusEl.classList.toggle("err",error)}
+function add(role,text){$("welcome")?.remove();const el=document.createElement("div");el.className="msg "+role;el.textContent=text;log.append(el);log.scrollTop=log.scrollHeight;return el}
+function animateText(el,text){return new Promise(resolve=>{let i=0;const step=()=>{i=Math.min(text.length,i+Math.max(2,Math.ceil((text.length-i)/45)));el.textContent=text.slice(0,i);log.scrollTop=log.scrollHeight;if(i<text.length)requestAnimationFrame(step);else resolve()};requestAnimationFrame(step)})}
+async function askAI(userText, imageData){
+  if(busy)return;
+  busy=true;sendBtn.disabled=true;sendBtn.textContent="Thinking…";
+  const userMsg=add("user",userText || "Please solve the selected question in this screenshot step by step.");
+  const reply=add("bot","");reply.textContent="Thinking…";
+  const messages=[...history.slice(-10),{role:"user",content:userText || "Read the selected question in this screenshot. Solve it step by step, explain the reasoning, and tell me if any part is unclear."}];
+  activeController=new AbortController();
+  try{
+    const res=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages,image:imageData||undefined}),signal:activeController.signal});
+    const data=await res.json().catch(()=>({}));
+    if(!res.ok)throw new Error(data.error||`AI service error (${res.status}).`);
+    const answer=data.answer||"I couldn't produce an answer. Please try again.";
+    reply.textContent="";await animateText(reply,answer);
+    channel.postMessage({t:"screen-answer",text:answer});
+    history.push({role:"user",content:messages[messages.length-1].content},{role:"assistant",content:answer});
+    if(history.length>12)history.splice(0,history.length-12);
+    status("Ready");
+  }catch(err){reply.textContent=err.name==="AbortError"?"Response stopped.":(err.message||"The AI service could not be reached.");reply.classList.add("msg");channel.postMessage({t:"screen-answer",text:reply.textContent});status(err.name==="AbortError"?"Stopped":"Couldn't get an answer",err.name!=="AbortError");}
+  finally{busy=false;activeController=null;sendBtn.disabled=false;sendBtn.textContent="Send ↑";input.focus()}
 }
-const modelId = (m, flip = false) => `${m.base}-${(flip ? !f16 : f16) ? "q4f16_1" : "q4f32_1"}-MLC`;
-function sendState() {
-  bc.postMessage({ t: "state", loaded: !!engine && !!current && !loading, vision: !!current?.vision, label: current ? current.label.split(" (")[0] : "" });
-}
-
-// ----- engine (runs in a Web Worker so the page never freezes) -----
-function makeWorker() {
-  const code = `import { WebWorkerMLCEngineHandler } from "https://esm.run/@mlc-ai/web-llm";
-    const handler = new WebWorkerMLCEngineHandler();
-    self.onmessage = (msg) => handler.onmessage(msg);`;
-  return new Worker(URL.createObjectURL(new Blob([code], { type: "text/javascript" })), { type: "module" });
-}
-async function createEngine(m) {
-  const opts = { initProgressCallback: (r) => { prog.value = r.progress || 0; setStatus(r.text || "Loading..."); } };
-  let lastErr;
-  for (const id of [modelId(m), modelId(m, true)]) {          // best build for this GPU first, then the other
-    try { worker = makeWorker(); return await webllm.CreateWebWorkerMLCEngine(worker, id, opts); }
-    catch (e) {
-      worker?.terminate(); worker = null; lastErr = e;
-      try { return await webllm.CreateMLCEngine(id, opts); } catch (e2) { lastErr = e2; }
-    }
-  }
-  throw lastErr;
-}
-
-async function loadModel() {
-  if (loading) return;
-  loading = true;
-  const m = MODELS[+modelSel.value];
-  loadBtn.disabled = modelSel.disabled = true;
-  input.disabled = sendBtn.disabled = true;
-  prog.hidden = false; prog.value = 0;
-  setStatus("Starting...");
-  try { navigator.storage?.persist?.(); } catch {}      // ask the browser not to throw the download away
-  try {
-    if (engine) { try { await engine.unload(); } catch {} worker?.terminate(); worker = null; engine = null; current = null; sendState(); }
-    engine = await createEngine(m);
-    current = m;
-    history.length = 0;
-    input.disabled = sendBtn.disabled = false;
-    input.placeholder = "Type a message";
-    setStatus(`${m.label.split(" (")[0]} is ready.`);
-  } catch (e) {
-    console.error(e);
-    engine = null; current = null;
-    setStatus("Couldn't load that model: " + (e.message || e) + " Try a smaller one.", true);
-  } finally {
-    prog.hidden = true; loadBtn.disabled = modelSel.disabled = false;
-    loading = false; sendState();
-  }
-}
-loadBtn.addEventListener("click", loadModel);
-
-// WebGPU check. If the chosen model is already downloaded, load it straight away (no click, no download).
-(async () => {
-  if (!navigator.gpu) {
-    setStatus("This browser has no WebGPU. Use a recent Chrome or Edge on a desktop or laptop.", true);
-    loadBtn.disabled = true; return;
-  }
-  try {
-    const adapter = await navigator.gpu.requestAdapter();
-    if (!adapter) throw new Error("no adapter");
-    f16 = adapter.features.has("shader-f16");
-  } catch {
-    setStatus("WebGPU is turned off or unavailable on this device.", true);
-    loadBtn.disabled = true; return;
-  }
-  try {
-    const m = MODELS[+modelSel.value];
-    if ((await webllm.hasModelInCache(modelId(m))) || (await webllm.hasModelInCache(modelId(m, true)))) loadModel();
-  } catch {}
-})();
-
-// ----- chat -----
-input.addEventListener("input", () => { input.style.height = "auto"; input.style.height = Math.min(input.scrollHeight, 120) + "px"; });
-input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("form").requestSubmit(); } });
-
-$("form").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  if (busy) { engine.interruptGenerate(); return; }
-  if (helperBusy) { setStatus("Still answering a screen question. One moment."); return; }
-  const text = input.value.trim();
-  if (!text || !engine) return;
-  input.value = ""; input.style.height = "auto";
-
-  add("user", text);
-  const reply = add("bot", "");
-  reply.classList.add("typing");
-
-  const msgs = [];
-  if (!current.vision) msgs.push({ role: "system", content: SYSTEM });
-  msgs.push(...history.slice(-MAX_HISTORY));
-  msgs.push({ role: "user", content: text });
-
-  busy = true; sendBtn.textContent = "Stop";
-  let out = "";
-  try {
-    const chunks = await engine.chat.completions.create({ messages: msgs, stream: true, stream_options: { include_usage: true }, temperature: 0.7, max_tokens: 400 });
-    let usage = null;
-    // Tokens arrive in bursts. Buffer them and reveal at an even pace each frame so the text flows smoothly.
-    let shown = "", pending = "", receiving = true;
-    const pump = () => {
-      if (pending) {
-        const n = Math.max(1, Math.ceil(pending.length / 6));
-        const nearBottom = log.scrollHeight - log.scrollTop - log.clientHeight < 90;
-        shown += pending.slice(0, n); pending = pending.slice(n);
-        reply.textContent = shown;
-        if (nearBottom) log.scrollTop = log.scrollHeight;
-      }
-      if (receiving || pending) requestAnimationFrame(pump);
-    };
-    requestAnimationFrame(pump);
-    try {
-      for await (const c of chunks) {
-        if (c.usage) usage = c.usage;
-        const d = c.choices[0]?.delta?.content || "";
-        out += d; pending += d;
-      }
-    } finally { receiving = false; }
-    while (pending) await new Promise((r) => setTimeout(r, 16));
-    history.push({ role: "user", content: text }, { role: "assistant", content: out });
-    const tps = usage?.extra?.decode_tokens_per_s;
-    if (tps) setStatus(`${Math.round(tps)} tokens per second`);
-  } catch (err) {
-    console.error(err);
-    reply.textContent = out || "Something went wrong: " + (err.message || err);
-  } finally {
-    reply.classList.remove("typing");
-    if (!reply.textContent) reply.textContent = out || "No answer came back. Try again.";
-    busy = false; sendBtn.textContent = "Send";
-  }
-});
-
-// ----- screen helper: this page owns the model, the popup owns the screen -----
-bc.onmessage = (e) => {
-  const m = e.data || {};
-  if (m.t === "hello") sendState();
-  else if (m.t === "stop") engine?.interruptGenerate();
-  else if (m.t === "ask") helperAnswer(m);
-};
-
-async function helperAnswer(m) {
-  const out = (o) => bc.postMessage({ id: m.id, ...o });
-  if (!engine || !current || loading) return out({ t: "error", message: "Load a model in the AI tab first." });
-  if (busy || helperBusy) return out({ t: "error", message: "Still working on the last question. Try again in a moment." });
-  helperBusy = true; sendState();
-  const msgs = m.mode === "image"
-    ? [{ role: "user", content: [{ type: "text", text: HELPER_IMAGE }, { type: "image_url", image_url: { url: m.image } }] }]
-    : [{ role: "system", content: HELPER_SYSTEM }, { role: "user", content: "Screen text:\n" + m.text }];
-  try {
-    const chunks = await engine.chat.completions.create({ messages: msgs, stream: true, stream_options: { include_usage: true }, temperature: 0.3, max_tokens: 350 });
-    let usage = null;
-    for await (const c of chunks) {
-      if (c.usage) usage = c.usage;
-      const d = c.choices[0]?.delta?.content;
-      if (d) out({ t: "delta", text: d });
-    }
-    out({ t: "done", tps: usage?.extra?.decode_tokens_per_s || 0 });
-  } catch (err) {
-    console.error(err);
-    out({ t: "error", message: String(err.message || err) });
-  } finally { helperBusy = false; sendState(); }
-}
-
-function mountPopupFrame(win) {
-  const d = win.document;
-  d.documentElement.style.height = "100%";
-  d.body.style.cssText = "margin:0;height:100%;background:#101318";
-  const f = d.createElement("iframe");
-  f.src = new URL("popup.html", location.href).href;
-  f.allow = "display-capture; clipboard-write";
-  f.style.cssText = "border:0;width:100%;height:100%;display:block";
-  d.body.append(f);
-}
-function openPopupWindow() {
-  const w = window.open("popup.html", "aluminum-helper", "popup=yes,width=380,height=500");
-  if (!w) setStatus("Your browser blocked the popup. Allow popups for this site, then press Screen helper again.", true);
-  else w.focus();
-}
-async function openHelperHere() {                    // used when this page is not inside another page
-  if ("documentPictureInPicture" in window) {
-    try {
-      if (documentPictureInPicture.window) { documentPictureInPicture.window.focus(); return; }
-      mountPopupFrame(await documentPictureInPicture.requestWindow({ width: 380, height: 500 }));
-      return;
-    } catch {}
-  }
-  openPopupWindow();
-}
-let helperTimer = 0;
-helperBtn.addEventListener("click", () => {
-  if (window.parent === window) { openHelperHere(); return; }
-  // Inside the Aluminum page: ask it to open the always-on-top window (browsers only allow that from the top page).
-  window.parent.postMessage({ aluminum: "open-helper" }, location.origin);
-  clearTimeout(helperTimer);
-  helperTimer = setTimeout(openPopupWindow, 1500);   // no answer from the page: use a normal popup instead
-});
-window.addEventListener("message", (e) => {
-  if (e.origin !== location.origin || e.data?.aluminum !== "helper-result") return;
-  clearTimeout(helperTimer);
-  if (e.data.result !== "ok") openPopupWindow();
-});
+$("form").addEventListener("submit",e=>{e.preventDefault();const text=input.value.trim();if(!text||busy)return;input.value="";input.style.height="auto";askAI(text)});
+input.addEventListener("input",()=>{input.style.height="auto";input.style.height=Math.min(input.scrollHeight,150)+"px"});
+input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("form").requestSubmit()}});
+document.querySelectorAll("[data-prompt]").forEach(b=>b.addEventListener("click",()=>{input.value=b.dataset.prompt;input.focus()}));
+$("helperBtn").addEventListener("click",()=>{const w=window.open("popup.html","aluminum-screen-helper","popup=yes,width=430,height=650");if(!w)status("Your browser blocked the popup. Allow popups for this site and try again.",true);else{w.focus();channel.postMessage({t:"screen-status",text:"Connected to Aluminum AI",ok:true})}});
+channel.onmessage=e=>{const m=e.data||{};if(m.t==="ask"&&m.mode==="image"){askAI("Please answer the question shown in the selected screenshot. Explain it step by step and include the final answer clearly.",m.image)}};
+fetch(API_URL.replace(/\/chat\/?$/,"/")).then(r=>r.ok?status("Connected to Aluminum AI · Cloud hosted"):status("AI backend responded, but needs setup.",true)).catch(()=>status("Could not reach Aluminum AI. Check your connection and try again.",true));
 </script>
 </body>
 </html>
