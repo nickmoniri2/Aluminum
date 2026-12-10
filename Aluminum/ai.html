@@ -205,11 +205,12 @@ async function askAI(userText, imageData) {
       ? "Response stopped."
       : error.message || "The AI service could not be reached.";
 
-    reply.textContent = message;
+  // Send the answer to the screen helper immediately,
+// without waiting for the background tab's animation.
+channel.postMessage({t:"screen-answer",text:answer});
 
-    channel.postMessage({
-      t:"screen-answer",
-      text:message
+reply.textContent="";
+await animateText(reply,answer);
     });
 
     status(
